@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f7" />
+  <title>A Little Letter For You 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">a tiny corner of the internet, just for you</div>
+      <h1>Happy Birthday, <span id="friend-name">my favourite human</span> ♡</h1>
+      <p class="subtitle">I made you something because a normal message didn’t feel enough.</p>
+
+      <button id="open-letter" class="primary-btn">Open my letter 💌</button>
+    </section>
+
+    <section id="letter-section" class="letter-section hidden">
+      <div class="envelope-wrap">
+        <div class="envelope open">
+          <div class="letter-card">
+            <p class="date">for your birthday, and for everything I should've said sooner</p>
+
+            <h2>I owe you an apology.</h2>
+
+            <p>
+              I know I may have hurt you, disappointed you, or made things feel heavier than they should have.
+              And I don’t want to hide behind excuses.
+            </p>
+
+            <p>
+              I’m sorry for the moments where I could’ve been softer, clearer, kinder, or simply better.
+              You mean more to me than my pride, and definitely more than any misunderstanding between us.
+            </p>
+
+            <p>
+              I hope you know that even when I get things wrong, my care for you is real.
+              I’m grateful for every laugh, every random conversation, every memory, and every version of life
+              where I get to call you my friend.
+            </p>
+
+            <p class="highlight">
+              So on your birthday, I’m not asking you to forget everything.
+              I’m just asking you to keep a little space in your heart for me to do better.
+            </p>
+
+            <p>
+              You deserve a year full of peace, soft days, answered prayers, genuine people,
+              and the kind of happiness that doesn’t need to be explained.
+            </p>
+
+            <p>
+              Happy birthday. I hope this year is gentle with you — and I hope I get to be part of the good memories too.
+            </p>
+
+            <p class="signoff">
+              with love,<br>
+              <strong>Qaisara ♡</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <p class="tiny-label">one more thing...</p>
+        <h3>You are still very important to me.</h3>
+        <p>
+          No matter how awkward things have felt, I never wanted you to think you were easy to lose.
+        </p>
+      </div>
+
+      <div class="final-card">
+        <h3>Can we start again, gently? 🫶</h3>
+        <p>Not from zero — just from a better place.</p>
+
+        <div class="choice-row">
+          <button class="choice-btn yes" id="yes-btn">Okay, I forgive you ♡</button>
+          <button class="choice-btn maybe" id="maybe-btn">I need time 🥹</button>
+        </div>
+
+        <div id="response-message" class="response-message" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    made with a slightly nervous heart by Qaisara ♡
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
