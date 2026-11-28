@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff6f8" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
   <title>for you, always ♡</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Sacramento&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="love-letter-v4.css?v=4" />
+  <link rel="stylesheet" href="love-cover-v6.css?v=6" />
 </head>
 <body>
   <div id="hearts-layer" aria-hidden="true"></div>
@@ -52,34 +50,26 @@
           </div>
         </div>
 
-        <div
-          class="envelope"
-          id="envelope"
-          role="button"
-          tabindex="0"
-          aria-label="Open my letter"
-          aria-expanded="false"
-        >
-          <div class="envelope-back"></div>
+        <p class="soft-line">i really hope this reaches you</p>
+        <h1>im sorry,<br><span>baby.</span></h1>
 
-          <div class="paper" id="paper">
-            <p class="paper-kicker">i really hope this reaches you</p>
-            <h1>im sorry,<br><span>baby.</span></h1>
-            <p class="paper-copy">
-              i made my first ever website for you because i didn't know how else to reach you.<br>
-              i really hope you get this.
-            </p>
-            <button id="read-letter" class="read-btn" type="button">read my letter ♡</button>
-          </div>
+        <p class="hero-copy">
+          i made my first ever website for you because i didn't know how else to reach you.<br>
+          i really hope you get this.
+        </p>
 
-          <div class="envelope-front-left"></div>
-          <div class="envelope-front-right"></div>
-          <div class="envelope-flap"></div>
+        <button id="open-letter" class="envelope-button" type="button" aria-label="Open my letter">
+          <span class="envelope-icon" aria-hidden="true">
+            <span class="env-back"></span>
+            <span class="env-left"></span>
+            <span class="env-right"></span>
+            <span class="env-flap"></span>
+            <span class="env-seal">♥</span>
+          </span>
+          <span class="envelope-label">open my letter ♡</span>
+        </button>
 
-          <div class="wax-seal">♥</div>
-        </div>
-
-        <p class="tap-note" id="tap-note">tap the envelope ♡</p>
+        <p class="tiny-note">please open this when you're ready</p>
       </div>
     </section>
 
@@ -268,6 +258,6 @@
     </section>
   </main>
 
-  <script src="love-letter-v4.js?v=4"></script>
+  <script src="love-cover-v6.js?v=6"></script>
 </body>
 </html>
