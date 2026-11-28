@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fff7f8" />
+  <meta name="theme-color" content="#fff6f8" />
   <title>for you, always ♡</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Sacramento&display=swap" rel="stylesheet">
@@ -15,61 +16,67 @@
 
   <main>
     <section class="hero">
-      <div class="hero-card envelope-hero">
+      <div class="hero-card">
         <p class="eyebrow">a little something i made for you</p>
 
         <div class="couple-wrap" aria-hidden="true">
           <div class="person girl">
-            <div class="long-hair hair-back"></div>
+            <div class="hair-back"></div>
             <div class="head">
               <div class="girl-bangs"></div>
-              <div class="face-dot eye-left"></div>
-              <div class="face-dot eye-right"></div>
-              <div class="blush blush-left"></div>
-              <div class="blush blush-right"></div>
+              <span class="eye eye-l"></span>
+              <span class="eye eye-r"></span>
+              <span class="cheek cheek-l"></span>
+              <span class="cheek cheek-r"></span>
             </div>
             <div class="body"></div>
-            <div class="arm arm-right"></div>
+            <div class="arm hand-right"></div>
           </div>
 
-          <div class="held-heart">♡</div>
+          <div class="between-heart">♡</div>
 
           <div class="person boy">
             <div class="boy-hair"></div>
             <div class="head">
-              <div class="glasses glasses-left"></div>
-              <div class="glasses glasses-right"></div>
-              <div class="glasses-bridge"></div>
-              <div class="face-dot eye-left"></div>
-              <div class="face-dot eye-right"></div>
+              <span class="eye eye-l"></span>
+              <span class="eye eye-r"></span>
+              <span class="glass glass-l"></span>
+              <span class="glass glass-r"></span>
+              <span class="glass-bridge"></span>
             </div>
             <div class="body"></div>
-            <div class="arm arm-left"></div>
+            <div class="arm hand-left"></div>
           </div>
         </div>
 
-        <div class="envelope-stage">
-          <div class="envelope-shell" id="envelope-shell">
-            <div class="envelope-back"></div>
+        <div
+          class="envelope"
+          id="envelope"
+          role="button"
+          tabindex="0"
+          aria-label="Open my letter"
+          aria-expanded="false"
+        >
+          <div class="envelope-back"></div>
 
-            <div class="letter-preview" id="letter-preview">
-              <p class="preview-small">i really hope this reaches you</p>
-              <h1>im sorry,<br><span>baby.</span></h1>
-              <p class="hero-sub">
-                i made my first ever website for you because i didn't know how else to reach you.<br>
-                i really hope you get this.
-              </p>
-              <button id="read-letter" class="primary-btn inside-btn">read my letter ♡</button>
-            </div>
-
-            <div class="envelope-front"></div>
-            <div class="envelope-flap"></div>
-            <div class="envelope-heart">♥</div>
+          <div class="paper" id="paper">
+            <p class="paper-kicker">i really hope this reaches you</p>
+            <h1>im sorry,<br><span>baby.</span></h1>
+            <p class="paper-copy">
+              i made my first ever website for you because i didn't know how else to reach you.<br>
+              i really hope you get this.
+            </p>
+            <button id="read-letter" class="read-btn" type="button">read my letter ♡</button>
           </div>
+
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-flap"></div>
+
+          <div class="wax-seal">♥</div>
         </div>
 
-        <button id="open-envelope" class="primary-btn open-envelope-btn">open my letter ♡</button>
-        <p class="tiny-note" id="cover-note">please open this when you're ready</p>
+        <p class="tap-note" id="tap-note">tap the envelope ♡</p>
       </div>
     </section>
 

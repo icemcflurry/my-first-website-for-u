@@ -1,71 +1,95 @@
-const letter = document.getElementById('letter');
-const finalButton = document.getElementById('final-button');
-const finalMessage = document.getElementById('final-message');
+const envelope = document.getElementById("envelope");
+const heroCard = document.querySelector(".hero-card");
+const readLetter = document.getElementById("read-letter");
+const letter = document.getElementById("letter");
+const finalButton = document.getElementById("final-button");
+const finalMessage = document.getElementById("final-message");
 
-const openEnvelope = document.getElementById('open-envelope');
-const readLetter = document.getElementById('read-letter');
-const envelopeShell = document.getElementById('envelope-shell');
-const heroCard = document.querySelector('.envelope-hero');
-
-openEnvelope.addEventListener('click', () => {
-  envelopeShell.classList.add('open');
-  heroCard.classList.add('cover-opened');
+function openEnvelope() {
+  if (envelope.classList.contains("opened")) return;
+  envelope.classList.add("opened");
+  heroCard.classList.add("opened");
+  envelope.setAttribute("aria-expanded", "true");
   heartBurst(18);
+}
+
+envelope.addEventListener("click", (event) => {
+  if (event.target.closest("#read-letter")) return;
+  openEnvelope();
 });
 
-readLetter.addEventListener('click', () => {
-  letter.classList.remove('hidden');
-  setTimeout(() => letter.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+envelope.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openEnvelope();
+  }
+});
+
+readLetter.addEventListener("click", (event) => {
+  event.stopPropagation();
+  letter.classList.remove("hidden");
+  setTimeout(() => {
+    letter.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 80);
   heartBurst(24);
 });
 
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  },
+  { threshold: 0.1 }
+);
+
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+if (finalButton) {
+  finalButton.addEventListener("click", () => {
+    finalMessage.classList.add("show");
+    finalButton.textContent = "i'll be here ♡";
+    finalButton.disabled = true;
+    heartBurst(24);
   });
-}, { threshold: .1 });
+}
 
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-finalButton.addEventListener('click', () => {
-  finalMessage.classList.add('show');
-  finalButton.textContent = "i'll be here ♡";
-  finalButton.disabled = true;
-  heartBurst(26);
-});
-
-function heartBurst(count = 20) {
+function heartBurst(count = 18) {
   for (let i = 0; i < count; i++) {
-    const h = document.createElement('div');
-    h.className = 'heart-pop';
-    h.textContent = ['♡','♥','✨'][Math.floor(Math.random()*3)];
-    h.style.position = 'fixed';
-    h.style.left = '50%';
-    h.style.top = '50%';
-    h.style.zIndex = '100';
-    h.style.pointerEvents = 'none';
-    h.style.color = ['#cf718e','#e7a4b8','#8c3d58'][Math.floor(Math.random()*3)];
-    h.style.fontSize = (16 + Math.random()*12) + 'px';
-    h.style.transition = 'all 1.1s ease-out';
+    const h = document.createElement("div");
+    h.textContent = ["♡", "♥", "✨"][Math.floor(Math.random() * 3)];
+    Object.assign(h.style, {
+      position: "fixed",
+      left: "50%",
+      top: "50%",
+      zIndex: 100,
+      pointerEvents: "none",
+      color: ["#dd7f9d", "#efb4c5", "#7e2945"][Math.floor(Math.random() * 3)],
+      fontSize: `${15 + Math.random() * 12}px`,
+      opacity: "1",
+      transition: "transform 1s ease-out, opacity 1s ease-out"
+    });
+
     document.body.appendChild(h);
 
     requestAnimationFrame(() => {
-      h.style.transform = `translate(${(Math.random()-.5)*520}px, ${(Math.random()-.5)*420}px) scale(1.5)`;
-      h.style.opacity = '0';
+      h.style.transform =
+        `translate(${(Math.random() - 0.5) * 500}px, ${(Math.random() - 0.5) * 380}px) scale(1.4)`;
+      h.style.opacity = "0";
     });
 
-    setTimeout(() => h.remove(), 1200);
+    setTimeout(() => h.remove(), 1100);
   }
 }
 
 setInterval(() => {
-  const h = document.createElement('div');
-  h.className = 'floating-heart';
-  h.textContent = ['♡','♥','୨୧'][Math.floor(Math.random()*3)];
-  h.style.left = Math.random()*100 + 'vw';
-  h.style.animationDuration = (8 + Math.random()*6) + 's';
-  h.style.color = ['#cf718e','#e7a4b8','#8c3d58'][Math.floor(Math.random()*3)];
-  h.style.fontSize = (13 + Math.random()*14) + 'px';
+  const h = document.createElement("div");
+  h.className = "floating-heart";
+  h.textContent = ["♡", "♥", "୨୧"][Math.floor(Math.random() * 3)];
+  h.style.left = `${Math.random() * 100}vw`;
+  h.style.animationDuration = `${8 + Math.random() * 6}s`;
+  h.style.color = ["#dd7f9d", "#efb4c5", "#8d3c59"][Math.floor(Math.random() * 3)];
+  h.style.fontSize = `${13 + Math.random() * 13}px`;
   document.body.appendChild(h);
   setTimeout(() => h.remove(), 15000);
-}, 1100);
+}, 1200);
