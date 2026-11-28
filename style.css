@@ -7,79 +7,196 @@ body{margin:0;font-family:'DM Sans',sans-serif;background:linear-gradient(180deg
 }
 
 .couple-wrap {
-  height: 96px;
+  height: 118px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 34px;
+  gap: 42px;
   margin: 8px auto 8px;
   position: relative;
 }
 
 .person {
-  width: 54px;
-  height: 86px;
+  width: 62px;
+  height: 106px;
   position: relative;
   animation: coupleFloat 3s ease-in-out infinite;
 }
 
-.person-right {
+.boy {
   animation-delay: .35s;
 }
 
 .person .head {
-  width: 31px;
-  height: 31px;
+  width: 34px;
+  height: 34px;
   background: #f4c7b5;
   border-radius: 50%;
   position: absolute;
-  left: 12px;
-  top: 0;
+  left: 14px;
+  top: 11px;
+  z-index: 4;
   box-shadow: inset 0 -2px 0 rgba(111,38,61,.08);
 }
 
-.person .head::before {
-  content: "";
+.face-dot {
   position: absolute;
-  width: 33px;
-  height: 18px;
-  top: -3px;
-  left: -1px;
-  border-radius: 18px 18px 8px 8px;
-  background: #6f263d;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #5a3643;
+  top: 17px;
+  z-index: 8;
 }
 
-.person .body {
-  width: 44px;
-  height: 48px;
+.eye-left { left: 10px; }
+.eye-right { right: 10px; }
+
+.blush {
+  position: absolute;
+  width: 7px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(235,124,154,.35);
+  top: 22px;
+}
+.blush-left { left: 5px; }
+.blush-right { right: 5px; }
+
+/* girl — long hair + pink dress */
+.long-hair {
+  position: absolute;
+  width: 52px;
+  height: 68px;
+  left: 5px;
+  top: 5px;
+  border-radius: 25px 25px 19px 19px;
+  background: #5d3140;
+  z-index: 1;
+}
+
+.long-hair::before,
+.long-hair::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  width: 20px;
+  height: 45px;
+  background: #5d3140;
+  border-radius: 0 0 18px 18px;
+}
+.long-hair::before { left: 2px; transform: rotate(3deg); }
+.long-hair::after { right: 2px; transform: rotate(-3deg); }
+
+.girl-bangs {
+  position: absolute;
+  width: 35px;
+  height: 15px;
+  background: #5d3140;
+  top: -3px;
+  left: -1px;
+  border-radius: 19px 19px 10px 10px;
+  z-index: 7;
+}
+
+.girl .body {
+  width: 52px;
+  height: 57px;
   position: absolute;
   left: 5px;
   bottom: 0;
-  border-radius: 22px 22px 10px 10px;
-  background: linear-gradient(180deg,#cf718e,#a84c6b);
+  border-radius: 24px 24px 12px 12px;
+  background: linear-gradient(180deg,#f2a0bb,#cf718e);
+  z-index: 2;
 }
 
-.person-right .body {
-  background: linear-gradient(180deg,#6f263d,#4d182b);
+.girl .body::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  bottom: -2px;
+  height: 26px;
+  background: #cf718e;
+  clip-path: polygon(13% 0,87% 0,100% 100%,0 100%);
+  border-radius: 0 0 12px 12px;
+}
+
+/* boy — blue shirt + glasses */
+.boy-hair {
+  position: absolute;
+  width: 39px;
+  height: 20px;
+  left: 12px;
+  top: 6px;
+  background: #3e3440;
+  border-radius: 20px 20px 8px 8px;
+  z-index: 6;
+}
+
+.boy-hair::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 11px;
+  right: -3px;
+  top: 6px;
+  background: #3e3440;
+  border-radius: 0 12px 8px 0;
+}
+
+.boy .body {
+  width: 50px;
+  height: 56px;
+  position: absolute;
+  left: 6px;
+  bottom: 0;
+  border-radius: 23px 23px 10px 10px;
+  background: linear-gradient(180deg,#79aee7,#477fc2);
+  z-index: 2;
+}
+
+.glasses {
+  position: absolute;
+  width: 11px;
+  height: 8px;
+  top: 12px;
+  border: 1.7px solid #4d4650;
+  border-radius: 4px;
+  z-index: 9;
+}
+
+.glasses-left { left: 5px; }
+.glasses-right { right: 5px; }
+
+.glasses-bridge {
+  position: absolute;
+  width: 6px;
+  height: 1.7px;
+  background: #4d4650;
+  left: 14px;
+  top: 16px;
+  z-index: 9;
 }
 
 .arm {
   position: absolute;
-  width: 35px;
+  width: 37px;
   height: 10px;
   background: #f4c7b5;
   border-radius: 999px;
-  top: 48px;
+  top: 60px;
+  z-index: 5;
 }
 
-.person-left .arm-right {
-  right: -24px;
+.girl .arm-right {
+  right: -25px;
   transform: rotate(8deg);
   transform-origin: left center;
 }
 
-.person-right .arm-left {
-  left: -24px;
+.boy .arm-left {
+  left: -25px;
   transform: rotate(-8deg);
   transform-origin: right center;
 }
@@ -87,12 +204,13 @@ body{margin:0;font-family:'DM Sans',sans-serif;background:linear-gradient(180deg
 .held-heart {
   position: absolute;
   left: 50%;
-  top: 39px;
+  top: 52px;
   transform: translateX(-50%);
   color: #cf718e;
   font-family: "Sacramento", cursive;
-  font-size: 2.2rem;
+  font-size: 2.45rem;
   animation: heartPulse 1.4s ease-in-out infinite;
+  z-index: 10;
 }
 
 .envelope-stage {
