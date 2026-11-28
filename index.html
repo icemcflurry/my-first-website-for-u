@@ -15,13 +15,47 @@
 
   <main>
     <section class="hero">
-      <div class="hero-card">
-        <p class="eyebrow">a little corner of the internet, just for you</p>
-        <div class="mini-heart">♡</div>
-        <h1>happy birthday,<br><span>my love.</span></h1>
-        <p class="hero-sub">i didn’t know how to say everything in one message, so i made you somewhere to read it slowly.</p>
-        <button id="open-letter" class="primary-btn">open my letter 💌</button>
-        <p class="tiny-note">made with a very nervous heart</p>
+      <div class="hero-card envelope-hero">
+        <p class="eyebrow">a little something i made for you</p>
+
+        <div class="couple-wrap" aria-hidden="true">
+          <div class="person person-left">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="arm arm-right"></div>
+          </div>
+
+          <div class="held-heart">♡</div>
+
+          <div class="person person-right">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="arm arm-left"></div>
+          </div>
+        </div>
+
+        <div class="envelope-stage">
+          <div class="envelope-shell" id="envelope-shell">
+            <div class="envelope-back"></div>
+
+            <div class="letter-preview" id="letter-preview">
+              <p class="preview-small">i really hope this reaches you</p>
+              <h1>im sorry,<br><span>baby.</span></h1>
+              <p class="hero-sub">
+                i made my first ever website for you because i didn't know how else to reach you.<br>
+                i really hope you get this.
+              </p>
+              <button id="read-letter" class="primary-btn inside-btn">read my letter ♡</button>
+            </div>
+
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-heart">♥</div>
+          </div>
+        </div>
+
+        <button id="open-envelope" class="primary-btn open-envelope-btn">open my letter ♡</button>
+        <p class="tiny-note" id="cover-note">please open this when you're ready</p>
       </div>
     </section>
 
@@ -191,7 +225,7 @@
         <p>not asking you to forget what happened.</p>
         <p>just knocking.</p>
         <p class="highlight">and hoping that someday,<br>when you're ready...<br>you'll open it.</p>
-        <div class="signature">always,<br><strong>Qaisara ♡</strong></div>
+        <div class="signature">sincerely,<br><strong>Sara ♡</strong></div>
       </article>
 
       <section class="final-action reveal">
